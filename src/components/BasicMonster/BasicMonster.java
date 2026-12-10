@@ -7,58 +7,40 @@ public interface BasicMonster extends BasicMonsterKernel {
    /**
     * Calculates if {@code this} is dead based on current hit points.
     *
-    * @return true iff {@code this}.hitPoints > 0
+    * @return true iff {@code this}.hitPoints <= 0
+    * @updates this
     * @ensures isDead = (this.hitPoints <= 0)
     */
    boolean isDead();
 
-   boolean attack(BasicMonster enemy);
-
    /**
     * Calculates one attack by {@code this} against {@code enemy}.
     *
-    * @return hit points of {@code this}
-    * @ensures getHP = this.hitPoints
+    * @param enemy
+    *           monster to be attacked
+    * @return true iff the attack hits {@code enemy}
+    * @updates enemy
+    * @requires enemy != null and this /= enemy and this.hitPoints > 0 and
+    *           enemy.hitPoints > 0
+    * @ensures attack = ([random number between 1 and 20] + this.modifier >=
+    *          enemy.armorClass)
     */
-   @Override
-   int getHP();
+   boolean attack(BasicMonster enemy);
 
    /**
-    * Generate a random number between 1 and 20, then add {@code modifier} to it
-    * for initiative reported.
+    * Exchanges attacks between {@code this} and {@code enemy} until at least 1
+    * of {@code this}, {@code enemy} is dead.
     *
-    * @param modifier
-    *           initiative bonus
-    * @return sum of a random number and this.initiativeBonus
-    * @ensures rollInitiative = random number + this.initiativeBonus
+    * @param enemy
+    *           enemy to be dueled
+    * @return the surviving monster, {@code this} or {@code enemy}
+    * @updates this, enemy
+    * @requires enemy != null and this /= enemy and this.hitPoints > 0 and
+    *           enemy.hitPoints > 0
+    * @ensures (one of this, enemy is not alive) and (this.alive xor
+    *          enemy.alive) and duel = the monster with hit points > 0 after the
+    *          duel
     */
-   @Override
-   int rollInitiative(int modifier);
+   BasicMonster duel(BasicMonster enemy);
 
-   /**
-    * Generate a random number between 1 and 20, then calculates if the random
-    * number + {@code modifier} would hit {@code armorClass}.
-    *
-    * @param modifier
-    *           bonus for the attack
-    * @param armorClass
-    *           armor class to be targeted by the attack
-    * @return true iff (random number + modifier >= armorClass)
-    * @ensures rollAttack = (random number + modifier >= armorClass)
-    */
-   @Override
-   boolean rollAttack(int modifier, int armorClass);
-
-   /**
-    * Reduces hit points of {@code this} by {@code damage}.
-    *
-    * @param damage
-    *           damage to reduce hit points by
-    * @ensures this.hitPoints = #this.hitPoints - damage
-    */
-   @Override
-   void takeDamage(int damage);
-
-   -`boolean attack(BasicMonster enemy)`: attempts an attack against `enemy`
-   - `boolean duel(BasicMonster enemy)`: exchange attacks between `this` and `enemy` until at least one of `this`, `enemy` is dead.
 }

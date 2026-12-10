@@ -24,15 +24,37 @@ public interface BasicMonsterKernel extends Standard<BasicMonster> {
     int getHP();
 
     /**
+     * Reports attack modifier of {@code this}.
+     *
+     * @return attack modifier of {@code this}
+     * @ensures getModifier = this.modifier
+     */
+    int getModifier();
+
+    /**
+     * Reports damage value of {@code this}.
+     *
+     * @return damage of {@code this}
+     * @ensures getDamage = this.damage
+     */
+    int getDamage();
+
+    /**
+     * Reports if {@code this} is alive.
+     *
+     * @return {@code this}.alive
+     * @ensures isAlive = this.alive
+     */
+    boolean isAlive();
+
+    /**
      * Generate a random number between 1 and 20, then add {@code modifier} to
      * it for initiative reported.
      *
-     * @param modifier
-     *            initiative bonus
      * @return sum of a random number and this.initiativeBonus
      * @ensures rollInitiative = random number + this.initiativeBonus
      */
-    int rollInitiative(int modifier);
+    int rollInitiative();
 
     /**
      * Generate a random number between 1 and 20, then calculates if the random

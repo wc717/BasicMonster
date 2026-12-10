@@ -210,10 +210,11 @@ will likely refine your design to make your implementation easier to use.
    - `int rollInitiative()`: returns random number from 1-20 + initiative modifier of `this`
    - `int getAC`: returns armor class of `this`
    - `int getHP`: returns hit points of `this`
+   - `boolean isAlive`; returns `this`.alive
   - **Secondary Methods**:
    - `boolean isDead()`: returns true if hit points of `this` <= 0
    - `boolean attack(BasicMonster enemy)`: attempts an attack against `enemy`
-   - `boolean duel(BasicMonster enemy)`: exchange attacks between `this` and `enemy` until at least one of `this`, `enemy` is dead.
+   - `BasicMonster duel(BasicMonster enemy)`: exchange attacks between `this` and `enemy` until at least one of `this`, `enemy` is dead.
 
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
