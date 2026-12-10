@@ -48,6 +48,14 @@ public interface BasicMonsterKernel extends Standard<BasicMonster> {
     String getName();
 
     /**
+     * Reports initiative bonus of {@code this}.
+     *
+     * @return initiative bonus of {@code this}
+     * @ensures getInitiativeBonus = this.initiativeBonus
+     */
+    int getInitiativeBonus();
+
+    /**
      * Reports if {@code this} is alive.
      *
      * @return {@code this}.alive

@@ -87,6 +87,7 @@ public abstract class BasicMonsterSecondary implements BasicMonster {
         //Continues until one of this, enemy is dead.
         while (!this.isDead() && !enemy.isDead()) {
             if (rounds % 2 == 0) {
+                //Precondition of attack same as duel, so already checked.
                 first.attack(second);
             } else {
                 second.attack(first);
