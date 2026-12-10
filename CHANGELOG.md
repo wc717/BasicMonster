@@ -16,6 +16,7 @@ the following form: YYYY.0M.0D.
 - Created interface for BasicMonster - 9:47 PM
 - Added getter methods to BasicMonster - 10:15 PM
 - Created implementations for BasicMonsterSecondary - 10:54 PM
+- Implemented BasicMonster1L - 11:30 PM
 
 
 ## [Unreleased]
