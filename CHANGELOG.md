@@ -14,7 +14,8 @@ the following form: YYYY.0M.0D.
 - Chose BasicMonster in 02-component-proof-of-concept - 8:00 PM
 - Created interface for BasicMonsterKernel - 9:20 PM
 - Created interface for BasicMonster - 9:47 PM
-- Created interface for BasicMonster - 10:15 PM
+- Added getter methods to BasicMonster - 10:15 PM
+- Created implementations for BasicMonsterSecondary - 10:54 PM
 
 
 ## [Unreleased]
