@@ -40,6 +40,14 @@ public interface BasicMonsterKernel extends Standard<BasicMonster> {
     int getDamage();
 
     /**
+     * Reports name of {@code this}.
+     *
+     * @return name of {@code this}
+     * @ensures getName = this.name
+     */
+    String getName();
+
+    /**
      * Reports if {@code this} is alive.
      *
      * @return {@code this}.alive

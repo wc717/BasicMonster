@@ -4,6 +4,12 @@ package components.BasicMonster;
  * BasicMonster kernel component with primary methods.
  */
 public abstract class BasicMonsterSecondary implements BasicMonster {
+
+    /**
+     * To avoid magic number warning.
+     */
+    private static final int SEVEN = 7;
+
     /**
      * Calculates if {@code this} is dead based on current hit points.
      *
@@ -96,23 +102,44 @@ public abstract class BasicMonsterSecondary implements BasicMonster {
 
     //Java Object methods.
 
+    /**
+     * (non-Javadoc) Converts this to a String containing name and data members.
+     *
+     * @see java.lang.Object#toString()
+     */
     @Override
     public String toString() {
-        return
+        return this.getClass() + ": " + this.getName() + "@"
+                + Integer.toHexString(this.hashCode()) + "\n Alive: "
+                + this.isAlive() + " AC: " + this.getAC() + " HP: "
+                + this.getHP() + "\nAttack Modifier: " + this.getModifier()
+                + " Attack Damage: " + this.getDamage();
     }
 
+    /**
+     * (non-Javadoc) Compares toString representations of this and o to
+     * determine equality.
+     *
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
     @Override
-    public boolean equals(BasicMonster b2) {
-        return ((this.isAlive() == b2.isAlive()) && (this.getHP() == b2.getHP())
-                && (this.getAC() == b2.getAC())
-                && (this.getModifier() == b2.getModifier())
-                && (this.getDamage() == b2.getDamage()));
+    public boolean equals(Object o) {
+        boolean areEqual = false;
+        if (o.toString().equals(this.toString())) {
+            areEqual = true;
+        }
+        return areEqual;
     }
+
+    /**
+     * (non-Javadoc) Creates hash code based on name, which doesn't change.
+     *
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
 
     @Override
     public int hashCode() {
-        return (this.getAC() + this.getModifier() + this.getDamage()
-                + this.getHP()) % 7;
+        return (this.getName().length() % SEVEN);
     }
 
 }

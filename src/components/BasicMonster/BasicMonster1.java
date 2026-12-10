@@ -11,6 +11,9 @@ public class BasicMonster1 extends BasicMonsterSecondary {
     private int armorClass;
     private int hitPoints;
     private int initiativeBonus;
+    private String name;
+    private int modifier;
+    private int damage;
 
     /**
      * Creates new representation.
