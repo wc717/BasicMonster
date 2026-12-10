@@ -98,7 +98,6 @@ Below is further rationale/explanation for the rubric items above:
 > brainstorming. Plus it helps us get to know you better! Feel free to share
 > images in this section.
 
-<!-- TODO: briefly talk about your interests then delete this comment.
 Also, protip: you can preview what your response looks like by hitting
 the magnifying glass icon in the upper-right corner or pressing CTRL+K and
 then V. This kind of button combination is called a chord, for whatever
@@ -206,13 +205,13 @@ will likely refine your design to make your implementation easier to use.
   - **Description**:
     - The purpose of this component is to model a basic 5th-edition (5e) Dungeons & Dragons monster based on the 5e Source Reference Document (SRD). The intent was to perform basic calculations in the kernel necessary to simulate combat between 5e monsters. More complex actions were included in the secondary interface.
   - **Kernel Methods**:
-   - `boolean rollAttack(int modifier, int armorClass)`: generates random number from 1-20 and returns true if the number + `modifier` >= `armorClass`
+   - `boolean rollAttack(Statblock s)`: generates random number from 1-20 and returns true if the number + `s.modifier` >= `s.armorClass`
    - `Statblock getStatblock()`: returns Statblock of `this`
    - `int rollInitiative()`: returns random number from 1-20 + initiative modifier of `this`
-   - `boolean attack(Statblock enemy)`: multiplies `this` by 10 and adds `k`
+   - `boolean isDead()`: returns true if hit points of `this` <= 0
   - **Secondary Methods**:
-   - `boolean attack(Statblock enemy)`: multiplies `this` by 10 and adds `k`
-   - `boolean duel(Statblock enemy)`: multiplies `this` by 10 and adds `k`
+   - `boolean attack(BasicMonster enemy)`: attempts an attack against `enemy`
+   - `boolean duel(BasicMonster enemy)`: exchange attacks between `this` and `enemy` until at least one of `this`, `enemy` is dead.
 
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
@@ -223,10 +222,10 @@ will likely refine your design to make your implementation easier to use.
        - Two classes, Statblock and Attack, would be declared as new internal classes.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Possibly, depending on implementation. Private classes Statblock and Attack will be needed.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, attack only requires rollAttack and a Statblock passed as parameter.
 
 ## Post-Assignment
 
@@ -234,8 +233,6 @@ The following sections detail everything that you should do once you've
 completed the assignment.
 
 ### Changelog
-
-<!-- TODO: create CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -308,8 +305,6 @@ PDF to read this rubric as a table).
 If you'd like to give feedback for this assignment (or any assignment, really),
 make use of [this survey][survey]. Your feedback helps make assignments
 better for future students.
-
-<!-- TODO: follow the link to share your feedback then delete this comment -->
 
 [example-components]: https://therenegadecoder.com/code/the-never-ending-list-of-small-programming-project-ideas/
 [markdown-to-pdf-guide]: https://therenegadecoder.com/blog/how-to-convert-markdown-to-a-pdf-3-quick-solutions/
