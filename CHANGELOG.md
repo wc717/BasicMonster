@@ -10,8 +10,8 @@ the following form: YYYY.0M.0D.
 
 ### Added
 
-- Designed a BasicMonster component in 01-component-brainstorming.
-- Designed a <!-- insert name of component 3 here --> component
+- Designed a BasicMonster component in 01-component-brainstorming
+- Chose BasicMonster in 01-component-proof-of-concept
 
 
 ## [Unreleased]
