@@ -35,26 +35,6 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      * Name of {@code this}.
      */
     private String name;
-    /**
-     * Armor class of {@code this}.
-     */
-    private int armorClass;
-    /**
-     * Hit points of {@code this}.
-     */
-    private int hitPoints;
-    /**
-     * Initiative bonus of {@code this}.
-     */
-    private int initiativeBonus;
-    /**
-     * Attack modifier of {@code this}.
-     */
-    private int modifier;
-    /**
-     * Attack damage of {@code this}.
-     */
-    private int damage;
 
     /**
      * Index 0 is armorClass, 1 is hitPoints, 2 is initiativeBonus, 3 is
@@ -99,12 +79,6 @@ public class BasicMonster1L extends BasicMonsterSecondary {
     public BasicMonster1L(String name, int armorClass, int hitPoints,
             int initiativeBonus, int modifier, int damage) {
         this.createNewRep();
-        this.name = name;
-        this.armorClass = armorClass;
-        this.hitPoints = hitPoints;
-        this.initiativeBonus = initiativeBonus;
-        this.modifier = modifier;
-        this.damage = damage;
         this.s[0] = armorClass;
         this.s[1] = hitPoints;
         this.s[2] = initiativeBonus;
@@ -132,11 +106,11 @@ public class BasicMonster1L extends BasicMonsterSecondary {
     public final void transferFrom(BasicMonster b) {
         this.alive = b.isAlive();
         this.name = b.getName();
-        this.armorClass = b.getAC();
-        this.hitPoints = b.getHP();
-        this.initiativeBonus = b.getInitiativeBonus();
-        this.modifier = b.getModifier();
-        this.damage = b.getDamage();
+        this.s[0] = b.getAC();
+        this.s[1] = b.getHP();
+        this.s[2] = b.getInitiativeBonus();
+        this.s[THREE] = b.getModifier();
+        this.s[FOUR] = b.getDamage();
     }
 
     //Kernel methods.
@@ -149,7 +123,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      */
     @Override
     public int getAC() {
-        return this.armorClass;
+        return this.s[0];
     }
 
     /**
@@ -160,7 +134,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      */
     @Override
     public int getHP() {
-        return this.hitPoints;
+        return this.s[1];
     }
 
     /**
@@ -171,7 +145,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      */
     @Override
     public int getModifier() {
-        return this.modifier;
+        return this.s[THREE];
     }
 
     /**
@@ -182,7 +156,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      */
     @Override
     public int getDamage() {
-        return this.damage;
+        return this.s[FOUR];
     }
 
     /**
@@ -204,7 +178,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      */
     @Override
     public int getInitiativeBonus() {
-        return this.initiativeBonus;
+        return this.s[2];
     }
 
     /**
@@ -229,7 +203,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
     public int rollInitiative() {
         Random r = new Random1L();
         int num = (int) (r.nextDouble() * TWENTY) + 1;
-        return num + this.initiativeBonus;
+        return num + this.s[2];
     }
 
     /**
@@ -264,7 +238,7 @@ public class BasicMonster1L extends BasicMonsterSecondary {
      */
     @Override
     public void takeDamage(int damage) {
-        this.hitPoints = this.hitPoints - damage;
+        this.s[1] = this.s[1] - damage;
     }
 
 }
