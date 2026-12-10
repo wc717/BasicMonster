@@ -106,7 +106,7 @@ reason -->
 > I'm hoping to pursue a software development, cybersecurity or database/systems
 > related career, but have limited experience with them. I'm also interested in
 > game design and tabletop games as hobbies, especially Dungeons & Dragons,
-> and recently started wushu, a sort of performative kung fu. 
+> and recently started wushu, a sort of performative kung fu.
 
 ## Assignment
 
@@ -203,13 +203,15 @@ will likely refine your design to make your implementation easier to use.
 
 - Component Design #1: BasicMonster
   - **Description**:
-    - The purpose of this component is to model a basic 5th-edition (5e) Dungeons & Dragons monster based on the 5e Source Reference Document (SRD). The intent was to perform basic calculations in the kernel necessary to simulate combat between 5e monsters. More complex actions were included in the secondary interface.
+    - The purpose of this component is to model a basic 5th-edition (5e) Dungeons & Dragons monster, with attacks evaluated by average damage. The intent was to perform basic calculations in the kernel necessary to simulate combat between 5e monsters. More complex actions were included in the secondary interface.
   - **Kernel Methods**:
-   - `boolean rollAttack(Statblock s)`: generates random number from 1-20 and returns true if the number + `s.modifier` >= `s.armorClass`
-   - `Statblock getStatblock()`: returns Statblock of `this`
+   - `boolean rollAttack(int armorClass)`: generates random number from 1-20 and returns true if the number + `this.modifier` >= `armorClass`
+   - `void takeDamage(int damage)`: reduces `this.hitPoints` by `damage`
    - `int rollInitiative()`: returns random number from 1-20 + initiative modifier of `this`
-   - `boolean isDead()`: returns true if hit points of `this` <= 0
+   - `int getAC`: returns armor class of `this`
+   - `int getHP`: returns hit points of `this`
   - **Secondary Methods**:
+   - `boolean isDead()`: returns true if hit points of `this` <= 0
    - `boolean attack(BasicMonster enemy)`: attempts an attack against `enemy`
    - `boolean duel(BasicMonster enemy)`: exchange attacks between `this` and `enemy` until at least one of `this`, `enemy` is dead.
 
