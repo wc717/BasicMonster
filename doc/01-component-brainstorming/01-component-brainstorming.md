@@ -206,62 +206,21 @@ will likely refine your design to make your implementation easier to use.
   - **Description**:
     - The purpose of this component is to model a basic 5th-edition (5e) Dungeons & Dragons monster based on the 5e Source Reference Document (SRD). The intent was to perform basic calculations in the kernel necessary to simulate combat between 5e monsters. More complex actions were included in the secondary interface.
   - **Kernel Methods**:
-   - `boolean rollAttack(int modifier, int armorClass)`: generates random number and returns true if 'number + modifier' >= armorClass
-   - `void multiplyBy10(int k)`: multiplies `this` by 10 and adds `k`
-   - `void multiplyBy10(int k)`: multiplies `this` by 10 and adds `k`
+   - `boolean rollAttack(int modifier, int armorClass)`: generates random number from 1-20 and returns true if the number + `modifier` >= `armorClass`
+   - `Statblock getStatblock()`: returns Statblock of `this`
+   - `int rollInitiative()`: returns random number from 1-20 + initiative modifier of `this`
+   - `boolean attack(Statblock enemy)`: multiplies `this` by 10 and adds `k`
   - **Secondary Methods**:
-   - `void multiplyBy10(int k)`: multiplies `this` by 10 and adds `k`
-   - `void multiplyBy10(int k)`: multiplies `this` by 10 and adds `k`
+   - `boolean attack(Statblock enemy)`: multiplies `this` by 10 and adds `k`
+   - `boolean duel(Statblock enemy)`: multiplies `this` by 10 and adds `k`
 
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, because members in the class will change.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component need any enums or constants (e.g.,
-      `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Can you implement your secondary methods using your kernel methods?
-      Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
-
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
-  - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
-  - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
-  - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
-    answer for each of the following questions):
-    - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component rely on any internal classes (e.g., `Map.Pair`)?
-      Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component need any enums or constants (e.g.,
-      `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Can you implement your secondary methods using your kernel methods?
-      Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
-
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
-  - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
-  - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
-  - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
-    answer for each of the following questions):
-    - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component rely on any internal classes (e.g., `Map.Pair`)?
-      Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+       - Two classes, Statblock and Attack, would be declared as new internal classes.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
       - <!-- TODO: provide an argument then delete this comment -->
@@ -315,8 +274,6 @@ of development.
 
 ### Submission
 
-<!-- TODO: read the submission instructions then delete this comment -->
-
 If you have completed the assignment using this template, we recommend that
 you convert it to a PDF before submission. If you're not sure how, check out
 this [Markdown to PDF guide][markdown-to-pdf-guide]. However, PDFs should be
@@ -325,11 +282,7 @@ all your work is there before submitting. For future assignments, you will
 just be submitting a link to a pull request. This will be the only time
 you have to submit any PDFs.
 
-<!-- TODO: upload a PDF of this document and the CHANGELOG to Carmen then delete this comment -->
-
 ### Peer Review
-
-<!-- TODO: review the peer review guidelines then delete this comment -->
 
 Following the completion of this assignment, you will be assigned three
 students' component brainstorming assignments for review. Your job during the
