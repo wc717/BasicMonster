@@ -6,27 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
-## 2026.12.10
-
-### Added
-
-- Modified BasicMonster1L to be built on array. - 1:58 PM
-- Completed reflection in 06-component-finishing-touches - 2:07 PM
-- Completed remaining markdown files in docs - 2:16 PM
-
-## 2026.12.09
-
-### Added
-
-- Designed a BasicMonster component in 01-component-brainstorming - 7:00 PM
-- Chose BasicMonster in 02-component-proof-of-concept - 8:00 PM
-- Created interface for BasicMonsterKernel - 9:20 PM
-- Created interface for BasicMonster - 9:47 PM
-- Added getter methods to BasicMonster - 10:15 PM
-- Created implementations for BasicMonsterSecondary - 10:54 PM
-- Implemented BasicMonster1L - 11:30 PM
-
-
 ## [Unreleased]
 
 - Fixed an issue where the course URLs dropped the `web-sw1` paths
