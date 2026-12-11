@@ -347,7 +347,7 @@ Take some time to fill them out honestly.
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-> I would take more classes, start working on my own projects in Github, and try to improve my understanding of the different development environments, folder directories, and import requirements for a project to work. For mentors, I'll try to improve my success in classes and connect with teachers, as well as join some clubs for software development projects.
+> |Answer| I would take more classes, start working on my own projects in Github, and try to improve my understanding of the different development environments, folder directories, and import requirements for a project to work. For mentors, I'll try to improve my success in classes and connect with teachers, as well as join some clubs for software development projects.
 
 
 ### Changelog

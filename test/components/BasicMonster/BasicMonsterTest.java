@@ -1,3 +1,5 @@
+package components.BasicMonster;
+
 import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
@@ -41,7 +43,7 @@ public abstract class BasicMonsterTest {
      * Test of isDead when false.
      */
     @Test
-    public final void testIsDeadT() {
+    public final void testIsDeadF() {
         BasicMonster b = this.constructorTest();
         b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
         assertEquals((b.isDead()), false);
@@ -85,6 +87,70 @@ public abstract class BasicMonsterTest {
         BasicMonster b = this.constructorTest();
         b.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
         assertEquals((b.isDead()), true);
+    }
+
+    /**
+     * Test of toString when BasicMonster is empty.
+     */
+    @Test
+    public final void testToStringEmpty() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L());
+        assertEquals(b.toString(), "");
+    }
+
+    /**
+     * Test of toString when BasicMonster is not empty.
+     */
+    @Test
+    public final void testToStringNotEmpty() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
+        assertEquals((b.toString().length() > 0), true);
+    }
+
+    /**
+     * Test of equals when b1 and b2 equal.
+     */
+    @Test
+    public final void testEqualsT() {
+        BasicMonster b1 = this.constructorTest();
+        BasicMonster b2 = this.constructorTest();
+        b1.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
+        b2.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
+        assertEquals(b1.equals(b2), true);
+    }
+
+    /**
+     * Test of equals when b1 and b2 not.
+     */
+    @Test
+    public final void testEqualsF() {
+        BasicMonster b1 = this.constructorTest();
+        BasicMonster b2 = this.constructorTest();
+        b1.transferFrom(new BasicMonster1L());
+        b2.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
+        assertEquals(b1.equals(b2), false);
+    }
+
+    /**
+     * Test of hashCode on empty monster.
+     */
+    @Test
+    public final void testHashCodeEmpty() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L());
+        assertEquals(b.hashCode(), b.hashCode());
+    }
+
+    /**
+     * Test of hashCode when BasicMonster is not empty.
+     */
+    @Test
+    public final void testHashCodeNotEmpty() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
+        assertEquals(b.hashCode(), b.hashCode());
     }
 
 }

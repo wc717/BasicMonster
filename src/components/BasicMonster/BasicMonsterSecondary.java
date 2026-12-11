@@ -110,11 +110,16 @@ public abstract class BasicMonsterSecondary implements BasicMonster {
      */
     @Override
     public String toString() {
-        return this.getClass() + ": " + this.getName() + "@"
+
+        String output = this.getClass() + ": " + this.getName() + "@"
                 + Integer.toHexString(this.hashCode()) + "\n Alive: "
                 + this.isAlive() + " AC: " + this.getAC() + " HP: "
                 + this.getHP() + "\nAttack Modifier: " + this.getModifier()
                 + " Attack Damage: " + this.getDamage();
+        if (this.getName().length() == 0) {
+            output = "";
+        }
+        return output;
     }
 
     /**
