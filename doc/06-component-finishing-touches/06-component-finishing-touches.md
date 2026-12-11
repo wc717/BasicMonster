@@ -303,18 +303,21 @@ Take some time to fill them out honestly.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-> This was useful in creating
+> |Answer| It was useful to fully create interfaces and classes, including imports, folder locations, and type representation, and improved my understanding of how to debug a complete software project. I originally planned to build my component similar to a struct, with data members, but I realized that under the hood, it was more efficient to assign elements of an array to represent those members. I also learned about what the lib, test, and src folders should at minimum contain.
+
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+> |Answer| I realized that my understanding of testing was limited, as imports of org.junit didn't work at first, and I wasn't sure how to handle random numbers in testing. I also forgot how to get the project branch link, but I later remembered that it was just the website URL. These background details were the biggest gaps in my knowledge.
+
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+> |Answer| I realized that I need to become more familiar with the overall system of software development, from folder organization to imports and testing, in addition to coding. I still enjoy coding, but I find manuevering around the development environment to be tricky.
+
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -322,29 +325,32 @@ Take some time to fill them out honestly.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+> |Answer| I learned to create interfaces and Javadoc contracts, which I wasn't very familiar with before, and to distinguish between kernel and secondary methods in the OSU discipline. I also improved my knowledge of Github, branches, and merging.
+
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Java interface development
+- Javadoc documentation
+- Github proficiency
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+> |Answer| Mostly, reinforced my understanding of systems and the development environment, as well as the importance of details and documentation. I liked the topic I picked, but feel like my implementation could've been better, and I'm not sure whether game design or development is still viable. My career trajectory is mostly the same, and I still plan to go into cybersecurity or systems/databases.
+
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+> I would take more classes, start working on my own projects in Github, and try to improve my understanding of the different development environments, folder directories, and import requirements for a project to work. For mentors, I'll try to improve my success in classes and connect with teachers, as well as join some clubs for software development projects.
+
 
 ### Changelog
-
-<!-- TODO: update CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -379,8 +385,6 @@ like to accomplish that, you will need to make GitHub releases after each pull
 request merge (or at least tag your commits). This is not required.
 
 ### Submission
-
-<!-- TODO: read the submission instructions then delete this comment -->
 
 Assuming that your project is in a GitHub repo somewhere and your changes are on
 a proof-of-concept branch, then what we'll want you to do is create a pull
@@ -431,7 +435,5 @@ PDF to read this rubric as a table).
 If you'd like to give feedback for this assignment (or any assignment, really),
 make use of [this survey][survey]. Your feedback helps make assignments
 better for future students.
-
-<!-- TODO: follow the link to share your feedback then delete this comment -->
 
 [survey]: https://forms.gle/dumXHo6A4Enucdkq9
