@@ -31,6 +31,11 @@ public abstract class BasicMonsterTest {
     private static final int SEVEN = 7;
 
     /**
+     * To avoid magic number warnings.
+     */
+    private static final int TWENTY = 20;
+
+    /**
      * Invokes the {@code BasicMonster} constructor for the implementation under
      * test and returns the result.
      *
@@ -38,6 +43,110 @@ public abstract class BasicMonsterTest {
      * @ensures constructorTest = empty BasicMonster
      */
     protected abstract BasicMonster constructorTest();
+
+    /**
+     * Test of getAC.
+     */
+    @Test
+    public final void testGetAC() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.getAC(), 1);
+    }
+
+    /**
+     * Test of getHP.
+     */
+    @Test
+    public final void testGetHP() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.getHP(), 1);
+    }
+
+    /**
+     * Test of getModifier.
+     */
+    @Test
+    public final void testGetModifier() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.getModifier(), 1);
+    }
+
+    /**
+     * Test of getDamage.
+     */
+    @Test
+    public final void testGetDamage() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.getDamage(), 1);
+    }
+
+    /**
+     * Test of getName.
+     */
+    @Test
+    public final void testGetName() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.getName(), "Bob");
+    }
+
+    /**
+     * Test of getInitiativeBonus.
+     */
+    @Test
+    public final void testGetInitiativeBonus() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.getInitiativeBonus(), 1);
+    }
+
+    /**
+     * Test of getInitiativeBonus.
+     */
+    @Test
+    public final void testIsAlive() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        assertEquals(b.isAlive(), true);
+    }
+
+    /**
+     * Test of rollInitiative.
+     */
+    @Test
+    public final void testRollInitiative() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        int i = b.rollInitiative();
+        assertEquals((i >= 1 + b.getInitiativeBonus()
+                && i <= TWENTY + b.getInitiativeBonus()), true);
+    }
+
+    /**
+     * Test of rollAttack.
+     */
+    @Test
+    public final void testRollAttack() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        boolean i = b.rollAttack(b.getModifier(), 0);
+        assertEquals(i, true);
+    }
+
+    /**
+     * Test of takeDamage.
+     */
+    @Test
+    public final void testTakeDamage() {
+        BasicMonster b = this.constructorTest();
+        b.transferFrom(new BasicMonster1L("Bob", 1, 1, 1, 1, 1));
+        b.takeDamage(1);
+        assertEquals(b.getHP(), 0);
+    }
 
     /**
      * Test of isDead when false.
@@ -73,7 +182,7 @@ public abstract class BasicMonsterTest {
      * Test of rollAttack.
      */
     @Test
-    public final void testRollAttack() {
+    public final void testRollAttack2() {
         BasicMonster b = this.constructorTest();
         b.transferFrom(new BasicMonster1L("Bob", 1, 0, 1, 1, 1));
         assertEquals((b.isDead()), true);
